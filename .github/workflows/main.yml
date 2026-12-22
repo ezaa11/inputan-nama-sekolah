@@ -1,5 +1,5 @@
 
-name: Build Data Siswa
+name: DATA SISWA BUILD
 
 on:
   push:
@@ -11,7 +11,8 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Install Compiler
         uses: msys2/setup-msys2@v2
@@ -19,13 +20,24 @@ jobs:
           msystem: MINGW64
           install: mingw-w64-x86_64-gcc
 
-      - name: Compile
+      - name: Compile Program
         shell: msys2 {0}
         run: |
           g++ main.cpp -o DataSiswa.exe -Os -s
 
-      - name: Upload EXE
+      - name: Copy DLL
+        shell: msys2 {0}
+        run: |
+          cp /mingw64/bin/libgcc_s_seh-1.dll .
+          cp /mingw64/bin/libstdc++-6.dll .
+          cp /mingw64/bin/libwinpthread-1.dll .
+
+      - name: Upload Application
         uses: actions/upload-artifact@v4
         with:
-          name: Data-Siswa
-          path: DataSiswa.exe
+          name: DATA-SISWA-FINAL
+          path: |
+            DataSiswa.exe
+            libgcc_s_seh-1.dll
+            libstdc++-6.dll
+            libwinpthread-1.dll
