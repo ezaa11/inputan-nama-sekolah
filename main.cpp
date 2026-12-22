@@ -1,32 +1,21 @@
-
 #include <iostream>
-#include <string>
 using namespace std;
-
 int main() {
-    string nama, sekolah;
-    char ulang;
-
-    do {
-        cout << "============================\n";
-        cout << "       INPUT DATA SISWA     \n";
-        cout << "============================\n";
-
-        cout << "Masukkan Nama    : ";
-        getline(cin >> ws, nama);
-
-        cout << "Masukkan Sekolah : ";
-        getline(cin, sekolah);
-
-        cout << "\nNama    : " << nama << endl;
-        cout << "Sekolah : " << sekolah << endl;
-
-        cout << "\nInput lagi? (y/n): ";
-        cin >> ulang;
-
-        cout << endl;
-
-    } while (ulang == 'y' || ulang == 'Y');
-
-    return 0;
+    string nama;
+    string sekolah;
+    string ulang;
+do {
+cout<<"masukkan nama";
+cin>>nama;
+cout<<"masukkan sekolah";
+cin>>sekolah;
+cout<<"namamu adalah";
+cout<<nama;
+cout<<"sekolahmu adalah";
+cout<<sekolah;
+    cout<<"apakah anda mau mengulang, tekan Y atau N";
+cin>> ulang;
+    while(ulang=="Y" || ulang=="N");
+return 0;
+system("pause");
 }
